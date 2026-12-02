@@ -19,16 +19,12 @@ function draw() {
     } else if(keyIsDown(65)) {
         gameChar.moveLeft();
     }
+
+    if(gameChar.xPos + gameChar.width/2 < 0) {
+        gameChar.xPos = 500;
+    }
     
     gameChar.update();
-
-    // if(gameChar.yPos + gameChar.height > 450 ) {
-    //     gameChar.jump();
-    // }
-
-    // if(gameChar.yPos + gameChar.height < 450) {
-    //     gameChar.fall();
-    // }
 }
 
 
