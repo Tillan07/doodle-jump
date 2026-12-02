@@ -52,7 +52,7 @@ export default class Platform {
             this.xPos += this.speed * this.direction;
 
             if (this.xPos <= 0 ||
-                this.xPos + this.width >= 480) {
+                this.xPos + this.width >= 500) {
 
                 this.direction *= -1;
             }

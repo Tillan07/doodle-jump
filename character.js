@@ -27,8 +27,8 @@ export default class Character {
     }
 
     onGround() {
-        return gameChar.yPos + gameChar.height > 450;
-    }
+    return this.yPos + this.height >= 450;
+}
 
     jump() {
         if(this.onGround()) {
