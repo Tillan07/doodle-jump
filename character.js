@@ -31,7 +31,7 @@ export default class Character {
     }
 
     jump() {
-        if(this.onGround) {
+        if(this.onGround()) {
             this.vy = this.jumpStrength;
         }
     }
