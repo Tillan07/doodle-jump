@@ -72,7 +72,7 @@ export default class Platform {
         }
 
         let previousBottom =
-            player.yPos - player.vy + player.height;
+            player.previousY + player.height;
 
         let currentBottom =
             player.yPos + player.height;
