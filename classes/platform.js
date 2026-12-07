@@ -1,3 +1,4 @@
+import Character from './classes/character.js';
 export default class Platform {
 
     constructor(x, y, type = "normal") {
@@ -58,44 +59,45 @@ export default class Platform {
         }
     }
 
-    // Check whether the player lands on the platform
-    checkCollision(player) {
+  
+    checkCollision(character) {
 
-        if (this.broken) {
-            return false;
-        }
-
-        // Only land when falling
-        if (player.vy <= 0) {
-            return false;
-        }
-
-        let previousBottom =
-            player.previousY + player.height;
-
-        let currentBottom =
-            player.yPos + player.height;
-
-        let overlapsHorizontally =
-            player.xPos + player.width > this.xPos &&
-            player.xPos < this.xPos + this.width;
-
-        let crossesPlatform =
-            previousBottom <= this.yPos &&
-            currentBottom >= this.yPos;
-
-        if (overlapsHorizontally && crossesPlatform) {
-
-            player.yPos = this.yPos - player.height;
-            player.vy = player.jumpStrength;
-
-            if (this.type === "breaking") {
-                this.broken = true;
-            }
-
-            return true;
-        }
-
+    if (this.broken) {
         return false;
     }
-}
+
+    // Only land when falling
+    if (character.vy <= 0) {
+        return false;
+    }
+
+    let previousBottom =
+        character.previousY + character.height;
+
+    let currentBottom =
+        character.yPos + character.height;
+
+    let overlapsHorizontally =
+        character.xPos + character.width > this.xPos &&
+        character.xPos < this.xPos + this.width;
+
+    let crossesPlatform =
+        previousBottom <= this.yPos &&
+        currentBottom >= this.yPos;
+
+    if (overlapsHorizontally && crossesPlatform) {
+
+        character.yPos = this.yPos - character.height;
+        character.vy = character.jumpStrength;
+
+        if (this.type === "breaking") {
+            this.broken = true;
+        }
+
+        return true;
+    }
+
+    return false;
+    }
+
+} 

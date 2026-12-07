@@ -20,10 +20,6 @@ let currentGameState = gameState.intro;
 const gameChar = new Character(50,400,50,50);
 const gameButton = new Button(200,225,100,50,"Start");
 
-
-function draw() {
-    background(170,190,220);
-
     const platforms = [
     new Platform(100, 350, "normal"),
     new Platform(250, 280, "normal"),
@@ -31,37 +27,52 @@ function draw() {
     new Platform(300, 120, "breaking"),
 ];
 
+function draw() {
+    background(170,190,220);
+
     if(currentGameState === gameState.intro) {
         gameButton.draw();
     } else if (currentGameState === gameState.active) {
-        rect(0, 450, 500, 50);
-        
-        gameChar.draw();
 
-        if(keyIsDown(68)) {
-            gameChar.moveRight();
-        } else if(keyIsDown(65)) {
-            gameChar.moveLeft();
-        }
+    rect(0, 450, 500, 50);
 
-     // Move platforms and check for collisions
-        for (let i = 0; i < platforms.length; i++) {
-            platforms[i].move();
-            platforms[i].checkCollision(gameChar);
-            platforms[i].display();
-        }
+    // Move character
+    if (keyIsDown(68)) {
+        gameChar.moveRight();
+    } else if (keyIsDown(65)) {
+        gameChar.moveLeft();
+    }
 
-        if(gameChar.xPos + gameChar.width/2 < 0) {
-            gameChar.xPos = 450;
-        } 
-        else if (gameChar.xPos + gameChar.width/2 > 500) {
-            gameChar.xPos = 0;
-        }
+    // Update character physics
+    gameChar.update();
 
-        fall();
+    // Move platforms and check collisions
+    for (let i = 0; i < platforms.length; i++) {
+        platforms[i].move();
+        platforms[i].checkCollision(gameChar);
+        platforms[i].display();
+    }
+
+    if (gameChar.yPos + gameChar.height >= 450) {
+    gameChar.yPos = 450 - gameChar.height;
+    gameChar.jump();
+}
+
+    // Draw character
+    gameChar.draw();
+
+    // Screen boundaries
+    if (gameChar.xPos + gameChar.width / 2 < 0) {
+        gameChar.xPos = 450;
+    } else if (gameChar.xPos + gameChar.width / 2 > 500) {
+        gameChar.xPos = 0;
+    }
+
+    fall();
+
         
         gameChar.update();
-    } else if (currentGameState === gameState.lose) {
+    }else if (currentGameState === gameState.lose) {
         background('red');
         fill(255);
         gameButton.draw();
