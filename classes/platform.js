@@ -1,10 +1,14 @@
-import Character from './classes/character.js';
+
 export default class Platform {
 
     constructor(x, y, type = "normal") {
 
         this.xPos = x;
         this.yPos = y;
+
+        // Save original position for resetting
+        this.startX = x;
+        this.startY = y;
 
         this.width = 80;
         this.height = 15;
@@ -19,7 +23,7 @@ export default class Platform {
         this.broken = false;
     }
 
-    // Draw the platform
+    // Display platform
     display() {
 
         if (this.broken) {
@@ -44,60 +48,84 @@ export default class Platform {
         );
     }
 
-    // Move platforms that have the moving type
+    // Move moving platforms
     move() {
 
-        if (this.type === "moving") {
+        if (this.type === "moving" && !this.broken) {
 
             this.xPos += this.speed * this.direction;
 
-            if (this.xPos <= 0 ||
-                this.xPos + this.width >= 500) {
+            // Reverse direction at screen edges
+            if (this.xPos <= 0) {
 
-                this.direction *= -1;
+                this.xPos = 0;
+                this.direction = 1;
+
+            }
+            else if (this.xPos + this.width >= 500) {
+
+                this.xPos = 500 - this.width;
+                this.direction = -1;
             }
         }
     }
 
-  
+    // Check collision with character
     checkCollision(character) {
 
-    if (this.broken) {
-        return false;
-    }
-
-    // Only land when falling
-    if (character.vy <= 0) {
-        return false;
-    }
-
-    let previousBottom =
-        character.previousY + character.height;
-
-    let currentBottom =
-        character.yPos + character.height;
-
-    let overlapsHorizontally =
-        character.xPos + character.width > this.xPos &&
-        character.xPos < this.xPos + this.width;
-
-    let crossesPlatform =
-        previousBottom <= this.yPos &&
-        currentBottom >= this.yPos;
-
-    if (overlapsHorizontally && crossesPlatform) {
-
-        character.yPos = this.yPos - character.height;
-        character.vy = character.jumpStrength;
-
-        if (this.type === "breaking") {
-            this.broken = true;
+        if (this.broken) {
+            return false;
         }
 
-        return true;
+        // Only collide when character is falling
+        if (character.vy <= 0) {
+            return false;
+        }
+
+        // Previous and current character positions
+        let previousBottom =
+            character.previousY + character.height;
+
+        let currentBottom =
+            character.yPos + character.height;
+
+        // Check horizontal overlap
+        let overlapsHorizontally =
+            character.xPos + character.width > this.xPos &&
+            character.xPos < this.xPos + this.width;
+
+        // Check if character crosses the top of platform
+        let crossesPlatform =
+            previousBottom <= this.yPos &&
+            currentBottom >= this.yPos;
+
+        // If both conditions are true, character has landed
+        if (overlapsHorizontally && crossesPlatform) {
+
+            // Place character on top of platform
+            character.yPos = this.yPos - character.height;
+
+            // Make character bounce
+            character.jump();
+
+            // Break platform if it is a breaking platform
+            if (this.type === "breaking") {
+                this.broken = true;
+            }
+
+            return true;
+        }
+
+        return false;
     }
 
-    return false;
-    }
+    // Reset platform when game restarts
+    reset() {
 
-} 
+        this.xPos = this.startX;
+        this.yPos = this.startY;
+
+        this.broken = false;
+        this.direction = 1;
+    }
+}
