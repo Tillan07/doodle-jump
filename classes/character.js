@@ -28,7 +28,8 @@ export default class Character {
 
     // Check if the character is on the ground
     onGround() {
-        return gameChar.yPos + gameChar.height > 450;
+        return gameChar.yPos + gameChar.height > 450 && 
+                gameChar.xPos < 400;
     }
 
     // If character is on ground -> jump

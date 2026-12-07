@@ -28,6 +28,7 @@ function draw() {
         gameButton.draw();
     } else if (currentGameState === gameState.active) {
         rect(0, 450, 500, 50);
+        
         gameChar.draw();
 
         if(keyIsDown(68)) {
@@ -42,8 +43,18 @@ function draw() {
         else if (gameChar.xPos + gameChar.width/2 > 500) {
             gameChar.xPos = 0;
         }
+
+        fall();
         
         gameChar.update();
+    } else if (currentGameState === gameState.lose) {
+        background('red');
+        fill(255);
+        gameButton.draw();
+        text("Retry",
+            gameButton.xPos + gameButton.width/2,
+            gameButton.yPos + gameButton.height/2
+        );
     }
 
     // if (gameButton.isHovered === true) {
@@ -56,5 +67,15 @@ function draw() {
 function mouseClicked() {
         if (currentGameState === gameState.intro && gameButton.isHovered()) {
             currentGameState = gameState.active;
+        } else if (currentGameState === gameState.lose && gameButton.isHovered()) {
+            currentGameState = gameState.active;
+            gameChar.yPos = 400;
+            gameChar.xPos = 200;
         }
     }
+
+function fall() {
+    if (gameChar.yPos > 500) {
+        currentGameState = gameState.lose;
+    }
+}
