@@ -1,4 +1,3 @@
-
 export default class Platform {
 
     constructor(x, y, type = "normal") {

@@ -26,22 +26,24 @@ export default class Character {
         circle(this.xPos+35, this.yPos+20, this.width-35);
     }
 
+    // Check if the character is on the ground
     onGround() {
         return gameChar.yPos + gameChar.height > 450;
     }
 
+    // If character is on ground -> jump
     jump() {
         if(this.onGround()) {
             this.vy = this.jumpStrength;
         }
     }
 
+    
     update() {
         this.vy += this.gravity;
         this.yPos += this.vy;
 
         if (this.onGround()) {
-            this.yPos = 450 - this.height;
             this.jump();
         }
     }
