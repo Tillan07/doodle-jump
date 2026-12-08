@@ -1,6 +1,5 @@
 
 export default class Character {
-
     xPos;
     yPos;
     previousY;
@@ -13,7 +12,6 @@ export default class Character {
     gravity;
 
     constructor(x, y, width, height) {
-
         this.xPos = x;
         this.yPos = y;
         this.previousY = y;
@@ -27,9 +25,8 @@ export default class Character {
         this.gravity = 0.8;
     }
 
-    // Draw character
+    // Draw the character
     draw() {
-
         fill(50, 255, 20);
 
         rect(
@@ -39,6 +36,7 @@ export default class Character {
             this.height
         );
 
+        // Draw the character's eyes
         fill(0);
 
         circle(
@@ -54,34 +52,30 @@ export default class Character {
         );
     }
 
-    // Jump
+    // Make the character jump
     jump() {
-
         this.vy = this.jumpStrength;
     }
 
-    // Update character physics
+    // Update the character's physics
     update() {
-
-        // Save previous position
+        // Remember the previous vertical position
         this.previousY = this.yPos;
 
-        // Apply gravity
+        // Gravity increases the downward velocity
         this.vy += this.gravity;
 
-        // Update vertical position
+        // Update the vertical position
         this.yPos += this.vy;
     }
 
     // Move right
     moveRight() {
-
         this.xPos += 10;
     }
 
     // Move left
     moveLeft() {
-
         this.xPos -= 10;
     }
 }
