@@ -109,6 +109,10 @@ export default class Platform {
         return false;
     }
 
+    update(scrollSpeed = 0) {
+        this.yPos += scrollSpeed;
+    }
+
     // Reset the platform when the game restarts
     reset() {
         this.xPos = this.startX;

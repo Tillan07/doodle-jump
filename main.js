@@ -5,6 +5,7 @@ import Platform from './classes/platform.js';
 
 function setup() {
     createCanvas(500, 500);
+    initPlatforms();
 }
 
 // Different states the game can be in
@@ -18,19 +19,47 @@ const gameState = {
 // Start on the intro screen
 let currentGameState = gameState.intro;
 
+let platforms = [];
+const platformCount = 6;
+const platformTypes = ["normal", "moving", "breaking"];
+
 // Create the character and button
 const gameChar = new Character(50, 400, 50, 50);
 const gameButton = new Button(200, 225, 100, 50, "Start");
 
+function randomPlatformX(platformWidth = 80) {
+    return random(0, width - platformWidth);
+}
+
+function randomPlatformType() {
+    return random(platformTypes);
+}
+
+function initPlatforms() {
+    platforms = [];
+
+    const firstX = gameChar.xPos + gameChar.width/2 - 40;
+    const firstY = gameChar.yPos + gameChar.height;
+    platforms.push(new Platform(firstX, firstY, "normal"));
+
+    for (let i = 0; i < platformCount; i++) {
+        const w = 80;
+        const x = randomPlatformX(w);
+        const y = random(60, height - 100);
+        const type = randomPlatformType();
+        platforms.push(new Platform(x, y, type));
+    }
+}
+
 // Create platforms
-// The first platform is where the character starts
-const platforms = [
-    new Platform(35, 450, "normal"),
-    new Platform(100, 350, "normal"),
-    new Platform(250, 280, "normal"),
-    new Platform(50, 200, "moving"),
-    new Platform(300, 120, "breaking"),
-];
+// // The first platform is where the character starts
+// const platforms = [
+//     new Platform(xPosPlatform, 450, "normal"),
+//     new Platform(xPosPlatform, 350, "normal"),
+//     new Platform(xPosPlatform, 280, "normal"),
+//     new Platform(xPosPlatform, 200, "moving"),
+//     new Platform(xPosPlatform, 120, "breaking"),
+// ];
 
 function draw() {
     background(170, 190, 220);
@@ -54,6 +83,28 @@ function draw() {
 
         // Update character physics once per frame
         gameChar.update();
+
+        //Kepp the character at a certain y position
+        const camera = 180;
+        //When character goes up, platform goes down
+        if(gameChar.vy < 0 && gameChar.yPos < camera) {
+            const scrollAmount = -gameChar.vy;
+            gameChar.yPos = camera;
+
+            for (let i = 0; i < platforms.length; i++) {
+                platforms[i].update(scrollAmount);
+
+                //if platform went through the bottom, spawn new at top
+                if(platforms[i].yPos > height) {
+                    const w = platforms[i].width;
+                    platforms[i].xPos = randomPlatformX(w);
+                    platforms[i].yPos = random(-30, 0);
+                    platforms[i].type = randomPlatformType();
+                    platforms[i].broken = false;
+                    platforms[i].direction = 1;
+                }
+            }
+        }
 
         // Move, check, and draw every platform
         for (let i = 0; i < platforms.length; i++) {
@@ -113,10 +164,7 @@ function mouseClicked() {
         gameChar.previousY = 400;
         gameChar.vy = 0;
 
-        // Reset every platform
-        platforms.forEach(platform => {
-            platform.reset();
-        });
+        initPlatforms();
     }
 }
 
