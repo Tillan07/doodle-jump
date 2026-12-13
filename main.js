@@ -51,16 +51,6 @@ function initPlatforms() {
     }
 }
 
-// Create platforms
-// // The first platform is where the character starts
-// const platforms = [
-//     new Platform(xPosPlatform, 450, "normal"),
-//     new Platform(xPosPlatform, 350, "normal"),
-//     new Platform(xPosPlatform, 280, "normal"),
-//     new Platform(xPosPlatform, 200, "moving"),
-//     new Platform(xPosPlatform, 120, "breaking"),
-// ];
-
 function draw() {
     background(170, 190, 220);
 
